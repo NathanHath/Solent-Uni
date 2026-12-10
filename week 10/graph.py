@@ -17,11 +17,30 @@ class Graph:
         origin.distance = 0
         heappush(self.open_list, origin)
 
-        while self.open_list:
+        while len(self.open_list) > 0:
             current = heappop(self.open_list)
             current.removed = True
+            current.is_in_open_list = False
             #add the neighbours nodes to the open list
-            while :
+            for edge in current.edges:
+                neighbour = edge.nod2
+                #check the distance from
+                if current.distance + edge.weight < neighbour.distance:
+                    neighbour.distance = current.distance + edge.weight
+                    neighbour.parent = current
+                    if neighbour.is_in_open_list == False:
+                        heappush(self.open_list, neighbour)
+                        neighbour.is_in_open_list = True
+                    else:
+                        replacement_node = neighbour.clone()
+                        neighbour.removed = True
+                        heappush(self.open_list, replacement_node)
+
+
+
+
+            origin.distance += edge.weight
+
 
 
 
